@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belal Store | Urban Fashion</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="welcome-page" class="welcome-screen">
+        <div class="overlay"></div>
+        <div class="welcome-content">
+            <h1 class="logo-animation">BELAL <span>STORE</span></h1>
+            <p>Streetwear & Urban Collection 2026</p>
+            <div class="main-cats">
+                <button class="cat-btn" onclick="enterStore('MEN')">MEN</button>
+                <button class="cat-btn" onclick="enterStore('WOMEN')">WOMEN</button>
+                <button class="cat-btn" onclick="enterStore('SHOES')">SHOES</button>
+            </div>
+        </div>
+    </div>
+
+    <header id="main-header" class="hidden">
+        <nav class="navbar">
+            <div class="logo" onclick="location.reload()">BELAL <span>STORE</span></div>
+            <div class="nav-links">
+                <button onclick="enterStore('MEN')">MEN</button>
+                <button onclick="enterStore('WOMEN')">WOMEN</button>
+                <button onclick="enterStore('SHOES')">SHOES</button>
+                <button onclick="checkAdminAccess()" style="color: #ff3e3e; border: 1px solid #ff3e3e; padding: 2px 10px;">ADMIN</button>
+            </div>
+            <div class="cart-trigger" onclick="showSection('checkout-section')">
+                BAG [<span id="cart-count">0</span>]
+            </div>
+        </nav>
+    </header>
+
+    <main id="shop-section" class="content-section hidden">
+        <div class="shop-banner">
+            <h2 id="category-title">COLLECTION</h2>
+        </div>
+        <div id="products-display" class="products-grid"></div>
+    </main>
+
+    <section id="admin-section" class="content-section hidden">
+        <div class="admin-panel" style="max-width: 500px; margin: 40px auto; padding: 30px; background: #f4f4f4; border-radius: 10px;">
+            <h2 style="text-align: center; margin-bottom: 20px;">لوحة تحكم الأدمن</h2>
+            <form id="adminForm" onsubmit="addNewProduct(event)">
+                <input type="text" id="p-name" placeholder="اسم المنتج" required style="width:100%; padding:10px; margin-bottom:10px;">
+                <input type="number" id="p-price" placeholder="السعر" required style="width:100%; padding:10px; margin-bottom:10px;">
+                <select id="p-cat" style="width:100%; padding:10px; margin-bottom:10px;">
+                    <option value="MEN">MEN</option>
+                    <option value="WOMEN">WOMEN</option>
+                    <option value="SHOES">SHOES</option>
+                </select>
+                <input type="text" id="p-img" placeholder="رابط الصورة" required style="width:100%; padding:10px; margin-bottom:10px;">
+                <input type="text" id="p-colors" placeholder="الألوان (فاصلة ,)" required style="width:100%; padding:10px; margin-bottom:10px;">
+                <input type="text" id="p-sizes" placeholder="المقاسات (فاصلة ,)" required style="width:100%; padding:10px; margin-bottom:10px;">
+                <button type="submit" style="width:100%; padding:15px; background:green; color:white; border:none; cursor:pointer;">إضافة المنتج</button>
+            </form>
+            <hr style="margin: 20px 0;">
+            <div id="admin-product-list"></div>
+            <button onclick="showSection('shop-section')" style="width:100%; margin-top:20px; padding:10px; background:#000; color:#fff; border:none;">العودة للمتجر</button>
+        </div>
+    </section>
+
+    <section id="checkout-section" class="content-section hidden">
+        <div class="checkout-container">
+            <div class="cart-side">
+                <h2>حقيبة التسوق</h2>
+                <div id="cart-summary-list"></div>
+                <div class="cart-total"><span>الإجمالي:</span> <strong id="final-total">0 EGP</strong></div>
+            </div>
+            <div class="form-side">
+                <h2>بيانات الشحن</h2>
+                <form onsubmit="processOrder(event)">
+                    <input type="text" id="cust-name" placeholder="الاسم (حروف فقط)" required 
+                           oninput="this.value = this.value.replace(/[^a-zA-Z\s\u0600-\u06FF]/g, '')"
+                           style="width:100%; padding:10px; margin-bottom:10px;">
+                    
+                    <input type="tel" id="cust-phone" placeholder="رقم الهاتف (أرقام فقط)" required 
+                           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                           style="width:100%; padding:10px; margin-bottom:10px;">
+                    
+                    <input type="text" id="cust-address" placeholder="العنوان بالتفصيل" required style="width:100%; padding:10px; margin-bottom:10px;">
+                    
+                    <div style="border: 1px solid #ccc; padding: 15px; background: #fff;">
+                        <p>تفاصيل الدفع:</p>
+                        <input type="text" id="card-num" placeholder="رقم الكارت" maxlength="16" required oninput="this.value = this.value.replace(/[^0-9]/g, '')" style="width:100%; padding:10px; margin-bottom:10px;">
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5" required style="flex:1; padding:10px;">
+                            <input type="text" id="card-cvv" placeholder="CVV" maxlength="3" required oninput="this.value = this.value.replace(/[^0-9]/g, '')" style="flex:1; padding:10px;">
+                        </div>
+                    </div>
+                    <button type="submit" id="submit-btn" style="width:100%; padding:15px; background:black; color:white; border:none; margin-top:20px; font-weight:bold;">تأكيد وطلب المنتج</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="receipt-section" class="content-section hidden">
+        <div style="max-width: 500px; margin: 50px auto; padding: 30px; border: 2px dashed #000; background: #fff; text-align: center;">
+            <h2>تم إرسال الطلب! 🎉</h2>
+            <p>شكراً لتسوقك من Belal Store</p>
+            <hr style="margin: 20px 0;">
+            <div id="receipt-content" style="text-align: right; font-size: 14px;"></div>
+            <button onclick="location.reload()" style="width:100%; padding:15px; background:black; color:white; border:none; margin-top:20px; cursor:pointer;">العودة للرئيسية</button>
+        </div>
+    </section>
+
+    <script src="main.js"></script>
+</body>
+</html>
